@@ -1,0 +1,17 @@
+{
+  "provider": "cloudflare-pages",
+  "base": "https://queerion.pages.dev/",
+  "staticOnly": true,
+  "zeroCostConfirmed": false,
+  "privacyReviewed": false,
+  "legalApproved": false,
+  "browserValidated": false,
+  "publishAuthorized": false,
+  "ciRun": "",
+  "gmailMode": "manual",
+  "googleClientId": "",
+  "oauthVerified": false,
+  "oauthSendValidated": false,
+  "privacyStatement": "",
+  "receivedRetention": ""
+}

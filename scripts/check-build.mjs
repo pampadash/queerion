@@ -1,0 +1,6 @@
+import {readFileSync,existsSync,readdirSync} from 'node:fs';import {resolve} from 'node:path';import {pages} from './prepare-site.mjs';import {createHash} from 'node:crypto';
+for(const page of pages){const file=resolve('dist',page);const h=readFileSync(file,'utf8');if(!h.includes('name="robots" content="noindex,nofollow"'))throw Error('Indexação não bloqueada: '+page);for(const [,src] of h.matchAll(/(?:href|src)="([^"#]+)"/g)){if(/^(https?:|mailto:|tel:|data:)/.test(src))continue;const target=resolve(file,'..',src);if(!target.startsWith(resolve('dist')+'/')&&!target.startsWith(resolve('dist')+'\\'))throw Error('Caminho externo: '+src);if(!existsSync(target))throw Error('Arquivo ausente: '+src);}}
+if(createHash('sha256').update(readFileSync('dist/queerion.svg')).digest('hex')!=='9f987f2eee9e04d8cb5ce8439b9ac85c1e85677ae98c5d78243c6099b52d9c3b')throw Error('Símbolo oficial alterado');
+if(readFileSync('dist/robots.txt','utf8')!=='User-agent: *\nDisallow: /\n'||readFileSync('dist/sitemap.xml','utf8').includes('<loc>'))throw Error('SEO de prévia incorreto');
+for(const f of ['llms.txt','reveal.js','favicon.svg'])if(!existsSync(resolve('dist',f)))throw Error('Arquivo ausente: '+f);
+if(!readdirSync('dist/assets').some(n=>/^pdfmake-.*\.js$/.test(n)))throw Error('Chunk PDF ausente');console.log('Artefatos estáticos, links, marca e SEO de prévia: OK.');

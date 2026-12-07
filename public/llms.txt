@@ -1,0 +1,5 @@
+# QUEERION — BRIEFINGS
+
+Prévia de desenvolvimento, não destinada à indexação.
+
+Criação, preenchimento e intercâmbio local de formulários de briefing. Gmail opcional sujeito a autorização e configuração.

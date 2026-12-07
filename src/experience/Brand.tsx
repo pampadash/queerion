@@ -1,0 +1,1 @@
+export function Brand(){return <><img className="brand-symbol" src={`${import.meta.env.BASE_URL}queerion.svg`} alt=""/><span className="brand-type"><strong>QUEERION</strong><small>BRIEFINGS</small></span></>}

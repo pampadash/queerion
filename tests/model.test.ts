@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {newForm,question,makePacket,verifyPacket,makeResponse,verifyResponse,newWorkspace,parseWorkspace,importResponse,validateForm,validateAnswers,canonicalForm} from '../src/model.ts';
+const fixture=async()=>{const f=newForm();const p=await makePacket(f);const answers=Object.fromEntries(f.questions.filter(q=>q.required).map(q=>[q.id,'Resposta fictícia']));return {f,p,answers,r:await makeResponse(p,'Cliente fictício',answers)}};
+test('formulário exporta e valida hash',async()=>{const {p}=await fixture();assert.deepEqual(await verifyPacket(p),p)});
+test('alteração de pergunta detectada',async()=>{const {p}=await fixture();p.form.questions[0].label='Alterado';await assert.rejects(verifyPacket(p),/hash/)});
+test('ordem das propriedades não altera representação',async()=>{const {f}=await fixture();const reordered={questions:f.questions,project:f.project,title:f.title,id:f.id,intro:f.intro};assert.equal(canonicalForm(f),canonicalForm(reordered))});
+test('resposta obrigatória ausente rejeitada',async()=>{const {p}=await fixture();await assert.rejects(makeResponse(p,'Cliente',{}),/Responda/)});
+test('resposta não vinculada rejeitada',async()=>{const {r}=await fixture();await assert.rejects(importResponse(newWorkspace(),r),/correspondente/)});
+test('importa resposta compatível e rejeita duplicata',async()=>{const {p,r}=await fixture();const w={...newWorkspace(),forms:[p]};const next=await importResponse(w,r);assert.equal(next.responses.length,1);await assert.rejects(importResponse(next,r),/importada/)});
+test('backup preserva formulário, resposta e lixeira',async()=>{const {p,r}=await fixture();const w={...newWorkspace(),trash:[p],responses:[r]};assert.deepEqual(await parseWorkspace(JSON.stringify(w)),w)});
+test('backup rejeita resposta órfã',async()=>{const {r}=await fixture();await assert.rejects(parseWorkspace(JSON.stringify({...newWorkspace(),responses:[r]})),/correspondente/)});
+test('IDs repetidos rejeitados',()=>{const f=newForm();f.questions.push(f.questions[0]);assert.throws(()=>validateForm(f),/duplicada/)});
+test('opções estranhas ou duplicadas rejeitadas',()=>{const f=newForm();const q=question('Preferência','multiple',true);f.questions=[q];assert.throws(()=>validateAnswers(f,{[q.id]:['não existe']}));assert.throws(()=>validateAnswers(f,{[q.id]:[q.options[0],q.options[0]]}));validateAnswers(f,{[q.id]:[q.options[0]]})});
+test('resposta não pode alegar hash diferente',async()=>{const {r}=await fixture();r.formSha256='0'.repeat(64);await assert.rejects(verifyResponse(r),/alterado/)});
+test('formulário incompleto não exporta',async()=>{const f=newForm();f.title='';await assert.rejects(makePacket(f));});

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.wrangler/
+.env*
+*.local
+
+# PDFs sintéticos
+test-results/
+
+release-config.json

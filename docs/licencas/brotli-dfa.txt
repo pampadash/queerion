@@ -1,0 +1,24 @@
+Avisos suplementares — versões examinadas no CLAUSARIS em 07/12/2026, reutilizáveis apenas se os hashes dos diretórios completos coincidirem. Metadados não substituem autoria comprovada nem revisão do bundle.
+
+brotli 2.2.0 — Devon Govett identificado nos metadados; MIT declarada; arquivo LICENSE e linha de copyright própria não encontrados na cópia examinada. https://github.com/devongovett/brotli.js
+Os arquivos dec/bit_reader.js, dec/context.js, dec/decode.js, dec/dictionary-data.js, dec/dictionary.js, dec/prefix.js e dec/transform.js preservam:
+Copyright 2013 Google Inc. All Rights Reserved.
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+http://www.apache.org/licenses/LICENSE-2.0
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+Texto integral Apache-2.0 no suplemento correspondente. Projeto original Brotli: https://github.com/google/brotli/blob/master/LICENSE — Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors. A MIT upstream não substitui os avisos Apache. build/encode.js contém código gerado por Emscripten, versão não identificada; atribuição upstream conservadora: Copyright (c) 2010-2014 Emscripten authors, see AUTHORS file. https://emscripten.org/docs/introducing_emscripten/emscripten_license.html. Conferir composição efetiva do bundle.
+
+dfa 2.0.0 — Devon Govett identificado nos metadados; MIT declarada; sem arquivo LICENSE ou linha própria de copyright. https://github.com/devongovett/dfa. Source map de dist/compile.js identifica PEG.js 0.10.0: Copyright (c) 2010-2016 David Majda. https://raw.githubusercontent.com/pegjs/pegjs/v0.10.0/LICENSE
+
+MIT — texto da licença declarada e avisos acima (não se inventa ano ou titularidade dos pacotes):
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
